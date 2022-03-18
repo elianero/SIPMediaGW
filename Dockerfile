@@ -1,4 +1,4 @@
-FROM debian:9-slim
+FROM debian:10-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     netcat wget unzip net-tools sudo psmisc \
@@ -25,20 +25,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt autoremove -y \
     && apt autoclean -y 
 
-RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
-    && apt install -y ./google-chrome-stable_current_amd64.deb \
-    && rm google-chrome-stable_current_amd64.deb \
-    && CHROME_STRING=$(google-chrome --version) \
-    && CHROME_VERSION_STRING=$(echo "${CHROME_STRING}" | grep -oP "\d+\.\d+\.\d+\.\d+") \
-    && CHROME_MAJOR_VERSION=$(echo "${CHROME_VERSION_STRING%%.*}") \
-    && wget --no-verbose -O /tmp/LATEST_RELEASE "https://chromedriver.storage.googleapis.com/LATEST_RELEASE_${CHROME_MAJOR_VERSION}" \
-    && CHROME_DRIVER_VERSION=$(cat "/tmp/LATEST_RELEASE") \
-    && wget https://chromedriver.storage.googleapis.com/$CHROME_DRIVER_VERSION/chromedriver_linux64.zip \
-    && unzip chromedriver_linux64.zip && sudo mv chromedriver /usr/bin/chromedriver && chmod +x /usr/bin/chromedriver \
-    && rm chromedriver_linux64.zip \
-    && apt autoremove -y \
-    && apt autoclean -y \
-    && rm -rf /var/lib/apt/lists/*
+#RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
+#    && apt install -y ./google-chrome-stable_current_amd64.deb \
+#    && rm google-chrome-stable_current_amd64.deb \
+#    && CHROME_STRING=$(google-chrome --version) \
+#    && CHROME_VERSION_STRING=$(echo "${CHROME_STRING}" | grep -oP "\d+\.\d+\.\d+\.\d+") \
+#    && CHROME_MAJOR_VERSION=$(echo "${CHROME_VERSION_STRING%%.*}") \
+#    && wget --no-verbose -O /tmp/LATEST_RELEASE "https://chromedriver.storage.googleapis.com/LATEST_RELEASE_${CHROME_MAJOR_VERSION}" \
+#    && CHROME_DRIVER_VERSION=$(cat "/tmp/LATEST_RELEASE") \
+#    && wget https://chromedriver.storage.googleapis.com/$CHROME_DRIVER_VERSION/chromedriver_linux64.zip \
+#    && unzip chromedriver_linux64.zip && sudo mv chromedriver /usr/bin/chromedriver && chmod +x /usr/bin/chromedriver \
+#    && rm chromedriver_linux64.zip \
+#    && apt autoremove -y \
+#    && apt autoclean -y \
+#    && rm -rf /var/lib/apt/lists/*
+RUN sudo apt-get install -y chromium chromium-driver
 
 RUN pip3 install --upgrade pip
 RUN pip3 install selenium requests opencv-python pillow

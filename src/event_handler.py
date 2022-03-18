@@ -63,9 +63,14 @@ def browse(browsing):
 browsing = browsingObj(dispWidth, dispHeight, args['room'])
 
 if not args['room']:
-    ivr = Ivr("Entrez le numéro de la conférence",
-              "ivr/ivr.png", "ivr/calibrii.ttf", 50)
-    ivr.show(dispWidth,dispHeight,' *'*maxDigits)
+    #ivr = Ivr("Entrez le numéro de la conférence",
+    #          "ivr/ivr.png", "ivr/calibrii.ttf", 50)
+    #ivr.show(dispWidth,dispHeight,' *'*maxDigits)
+    subprocess.Popen(['ffplay', '-f', 'lavfi', '-i', 'testsrc'],
+                      stdin=subprocess.PIPE)
+#    subprocess.run(['ffplay -f lavfi -i testsrc'],
+#                  shell=True)
+
 
 # Event handler callback
 def event_handler(data, browsing):
@@ -98,6 +103,7 @@ def event_handler(data, browsing):
             browsing.room = browsing.room + data['param']
             ivr.show(browsing.width, browsing.height, browsing.room)
             if len(browsing.room) == maxDigits:
+                os.environ['ROOM_NAME'] = browsing.room
                 browseThread = threading.Thread(target=browse, args=(browsing,))
                 browseThread.start()
 

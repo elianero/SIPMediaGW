@@ -21,6 +21,7 @@ class Browsing:
         self.desiredCaps = DesiredCapabilities.CHROME
         self.serviceArgs = []
         self.chromeOptions = Options()
+        #self.chromeOptions.binary_location = "/usr/bin/chromium"
         self.chromeOptions.add_argument('--no-sandbox')
         self.chromeOptions.add_argument('--use-fake-ui-for-media-stream')
         self.chromeOptions.add_argument('--disable-dev-shm-usage')
@@ -30,7 +31,12 @@ class Browsing:
         self.chromeOptions.add_argument('--window-position=0,0')
         self.chromeOptions.add_argument('--hide-scrollbars')
         self.chromeOptions.add_argument('--disable-notifications')
+        #self.chromeOptions.add_argument('--disable-extensions')
+        #self.chromeOptions.add_argument('--enable-automation')
+        self.chromeOptions.add_argument('--disable-infobars')
         self.chromeOptions.add_experimental_option("excludeSwitches", ['enable-automation'])
+        self.chromeOptions.add_experimental_option('useAutomationExtension', False)
+        #self.chromeOptions.add_experimental_option("excludeSwitches", ['load-extension'])
 
     def setUrl(self):
         pass
